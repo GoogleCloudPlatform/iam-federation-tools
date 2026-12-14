@@ -80,6 +80,7 @@ nav:
       - 'Azure': adk-azure.md
       - 'AWS': adk-aws.md
       - 'Entra Agent ID': adk-entra-agentidentity.md
+    - 'Browse source code': https://github.com/GoogleCloudPlatform/iam-federation-tools/tree/master/adk
   - 'AI Agent Authenticator':
     - 'Overview': aaauth.md
     - 'Deploy the service': aaauth-deployment.md
