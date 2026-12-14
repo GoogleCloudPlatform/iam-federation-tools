@@ -1,3 +1,7 @@
+---
+title: ADK authentication providers
+---
+
 # ADK authentication providers
 
 The following articles describe how you can use custom authentication providers
@@ -23,7 +27,7 @@ to let ADK agents authenticate to APIs and MCP servers on their own behalf:
     require service-to-service authentication.
 +   [IAP service authentication](adk-iap.md) describes how to 
     authenticate to APIs and MCP servers that are protected by
-    Identity-Aware-Proxy (IAP).
+    Identity-Aware Proxy (IAP).
 +   [Azure workload identity federation](adk-azure.md) describes how to 
     authenticate to Microsoft Azure by using workload identity federation.
 +   [AWS federation](adk-aws.md) describes how to authenticate to AWS 
