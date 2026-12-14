@@ -31,6 +31,8 @@ The application is designed to run on Cloud Run and uses
 A [collection of example authentication providers](https://googlecloudplatform.github.io/iam-federation-tools/adk/) 
 that let ADK agents authenticate in ways the ADK doesn't provide built-in support for.
 
+[<img src="doc/images/documentation.png">](https://googlecloudplatform.github.io/iam-federation-tools/adk/)
+
 --- 
 
 _IAM Federation tools is an open-source project and not an officially supported Google product._
