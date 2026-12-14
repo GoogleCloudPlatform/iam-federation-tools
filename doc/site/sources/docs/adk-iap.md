@@ -5,14 +5,14 @@ title: Letting ADK agents authenticate to IAP-protected services
 # Letting ADK agents authenticate to IAP-protected services
 
 This article describes how you can let an ADK agent authenticate to an 
-API or MCP server that is protected by Identity-Aware-Proxy (IAP).
+API or MCP server that is protected by Identity-Aware Proxy (IAP).
 
 Follow the steps in this article if all of the following applies:
 
 *   [ ] Your agent is deployed on Agent Platform or Cloud Run, or elsewhere on Google Cloud
 *   [ ] Your agent is configured to use agent identity or has an attached service account
 *   [ ] You want the agent to access an API or MCP tool that is protected by 
-        Identity-Aware-Proxy (IAP)
+        Identity-Aware Proxy (IAP)
 *   [ ] IAP is configured to use Google identities for authentication
         (as opposed to workforce identity federation or Identity Platform)
 
