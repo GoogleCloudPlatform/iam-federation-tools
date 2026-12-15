@@ -1,3 +1,7 @@
+---
+title: AI Agent Authenticator (AAAuth)
+---
+
 # AI Agent Authenticator
 
 The _AI Agent Authenticator (AAAuth)_ is an application that enables delegated authentication 
@@ -18,7 +22,7 @@ it needs to authenticate. An agent can authenticate in two ways:
     their own behalf.
 
     A Gemini Enterprise agent that uses a service account or agent identity
-    to access resources is prone to falling victim of 
+    to access resources is prone to falling victim to 
     [confused deputy attacks :octicons-link-external-16:](https://en.wikipedia.org/wiki/Confused_deputy_problem), in
     which a user tricks the agent into performing actions or accessing resources
     that the user themselves isn't authorized to access.
@@ -36,19 +40,19 @@ agent authorization lets you implement the following scenarios:
 
 | Scenario                                                                | Google identity         | Workforce identity (Entra) | Workforce identity (other) |
 | ------------------------------------------------------------------------| ------------------------| ---------------------------| ---------------------------|
-| Access Google APIs on behalf of the user <br>(requires an access token) | :material-check:        | :material-close:           | :material-close:           |
-| Access other Cloud Run services          <br>(requires an ID token)     | :material-close:        | :material-close:           | :material-close:           |
-| Access other IAP-protected services      <br>(requires an ID token)     | :material-close:        | :material-close:           | :material-close:           |
-| Access Azure, M365 on behalf of the user <br>(requires an access token) | :material-close:        | :material-check:           | :material-close:           |
+| Access Google APIs on behalf of the user <br>(requires an access token) | :material-check: Yes    | :material-close: No        | :material-close: No        |
+| Access other Cloud Run services          <br>(requires an ID token)     | :material-close: No     | :material-close: No        | :material-close: No        |
+| Access other IAP-protected services      <br>(requires an ID token)     | :material-close: No     | :material-close: No        | :material-close: No        |
+| Access Azure, M365 on behalf of the user <br>(requires an access token) | :material-close: No     | :material-check: Yes       | :material-close: No        |
 
 AAAuth lets you implement delegated authorization for a number of additional scenarios:
 
-| Scenario                                                                | Google identity         | Workforce identity (Entra) | Workforce identity (other) |
-| ------------------------------------------------------------------------| ------------------------| ---------------------------| ---------------------------|
-| Access Google APIs on behalf of the user <br>(requires an access token) | :material-check:        | :material-check-circle:    | :material-check-circle:    |
-| Access other Cloud Run services          <br>(requires an ID token)     | :material-check-circle: | :material-close:           | :material-close:           |
-| Access other IAP-protected services      <br>(requires an ID token)     | :material-check-circle: | :material-close:           | :material-close:           |
-| Access Azure, M365 on behalf of the user <br>(requires an access token) | :material-close:        | :material-check:           | :material-close:           |
+| Scenario                                                                | Google identity                       | Workforce identity (Entra)            | Workforce identity (other)            |
+| ------------------------------------------------------------------------| --------------------------------------| --------------------------------------| --------------------------------------|
+| Access Google APIs on behalf of the user <br>(requires an access token) | :material-check: Yes                  | :material-check-circle: Yes (AAAuth)  | :material-check-circle: Yes (AAAuth)  |
+| Access other Cloud Run services          <br>(requires an ID token)     | :material-check-circle: Yes (AAAuth)  | :material-close: No                   | :material-close: No                   |
+| Access other IAP-protected services      <br>(requires an ID token)     | :material-check-circle: Yes (AAAuth)  | :material-close: No                   | :material-close: No                   |
+| Access Azure, M365 on behalf of the user <br>(requires an access token) | :material-close: No                   | :material-check: Yes                  | :material-close: No                   |
 
 
 ## Delegated authorization using AAAuth
@@ -71,12 +75,12 @@ That way, AAAuth lets you implement delegated authorization for a number of addi
     agents so that agents can access resources on the users' behalf.
 
     In this scenario, AAAuth authenticates the user using your external identity provider,
-    obtains an ID token and exchanges it against a federated access token by using 
+    obtains an ID token and exchanges it for a federated access token by using 
     [workforce identity federation](https://cloud.google.com/iam/docs/workforce-identity-federation),
     and lets Gemini Enterprise forward the resulting access token to the agent.
     
 *   If you use Gemini Enterprise with Google authentication, you can use AAAuth 
-    to let a users delegate their identity to ADK and A2A agents in a way that enables
+    to let users delegate their identity to ADK and A2A agents in a way that enables
     agents to make calls to IAP- and Cloud Run-hosted tool servers on users' behalf.
 
     In this scenario, AAAuth obtains a Google ID token for the user, and lets
@@ -90,7 +94,7 @@ using ASP.NET Web API. The application exposes the following endpoints:
 *   **OpenID provider metadata**: Returns 
     [OpenID provider metadata :octicons-link-external-16:](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata) that
     reflects your identity provider's metadata, but uses AAAuth's own
-    Authorization- and Token-endpoint.
+    authorization and token endpoints.
 *   **OAuth authorization**: Handles 
     [OAuth authorization requests :octicons-link-external-16:](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1) by
     redirecting the user to your existing identity provider.
@@ -102,6 +106,15 @@ using ASP.NET Web API. The application exposes the following endpoints:
 AAAuth behaves like an OAuth identity provider, but doesn't issue tokens by
 itself -- it merely mediates between your identity provider and Gemini Enterprise.
 
+### Security considerations
+
+Because AAAuth mediates OAuth 3LO redirects and token exchanges, follow these guardrails when deploying:
+
+*   **Project isolation**: Deploy AAAuth in a dedicated Google Cloud project on Cloud Run (see [Deploy AAAuth](aaauth-deployment.md)).
+*   **Redirect URI restriction**: Restrict the upstream OAuth client's redirect URIs to Gemini Enterprise's callback URI.
+*   **Credential and token hygiene**: Store upstream IdP client secrets securely (for example, in Secret Manager with least-privilege IAM) and avoid logging authorization codes or bearer tokens.
+
 ## What's next
 
-[Deploy AAAuth](aaauth-deployment.md) to Cloud Run by using Terraform.
+*   [Deploy AAAuth](aaauth-deployment.md) to Cloud Run by using Terraform.
+*   Browse the [AAAuth source code on GitHub](https://github.com/GoogleCloudPlatform/iam-federation-tools/tree/master/aaauth).
