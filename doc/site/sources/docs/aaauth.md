@@ -111,7 +111,6 @@ itself -- it merely mediates between your identity provider and Gemini Enterpris
 Because AAAuth mediates OAuth 3LO redirects and token exchanges, follow these guardrails when deploying:
 
 *   **Project isolation**: Deploy AAAuth in a dedicated Google Cloud project on Cloud Run (see [Deploy AAAuth](aaauth-deployment.md)).
-*   **Redirect URI restriction**: Restrict the upstream OAuth client's redirect URIs to Gemini Enterprise's callback URI.
 *   **Credential and token hygiene**: Store upstream IdP client secrets securely (for example, in Secret Manager with least-privilege IAM) and avoid logging authorization codes or bearer tokens.
 
 ## What's next
